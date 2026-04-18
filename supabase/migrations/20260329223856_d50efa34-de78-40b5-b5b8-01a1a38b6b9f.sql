@@ -1,0 +1,1 @@
+ALTER TABLE public.call_history REPLICA IDENTITY FULL;

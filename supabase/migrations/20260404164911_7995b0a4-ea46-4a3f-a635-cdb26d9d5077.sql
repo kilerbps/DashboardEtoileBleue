@@ -1,0 +1,1 @@
+ALTER TABLE public.health_structures ADD COLUMN email text;

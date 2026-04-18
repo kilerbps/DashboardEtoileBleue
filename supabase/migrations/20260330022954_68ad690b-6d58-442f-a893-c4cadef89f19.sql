@@ -1,0 +1,1 @@
+ALTER TABLE public.users_directory ADD COLUMN IF NOT EXISTS fcm_token text;

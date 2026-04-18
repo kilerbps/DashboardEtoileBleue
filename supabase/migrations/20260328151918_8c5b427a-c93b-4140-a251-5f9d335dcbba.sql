@@ -1,0 +1,1 @@
+ALTER TABLE public.call_transcriptions ADD COLUMN IF NOT EXISTS operator_name text;

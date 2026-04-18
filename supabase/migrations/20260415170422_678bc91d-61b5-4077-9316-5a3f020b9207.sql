@@ -1,0 +1,1 @@
+ALTER TYPE public.incident_status ADD VALUE IF NOT EXISTS 'declasse';

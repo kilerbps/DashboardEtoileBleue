@@ -1,0 +1,890 @@
+/**
+ * ============================================================================
+ * PABX ÉTOILE BLEUE — Design System (Carbon-inspired dark theme)
+ * ============================================================================
+ * 
+ * Ministère de la Santé Publique, Hygiène et Prévoyance Sociale — RDC
+ * 
+ * Design tokens suivent le Carbon Design System d'IBM :
+ * - Palette : Gray 100/90/80 pour les surfaces, Blue 60 pour le primaire
+ * - Espacement : multiples de 8px (0.5rem)
+ * - Typographie : IBM Plex Sans (400/500/600/700)
+ * - Bordures : 1px, coins à 0 (sharp) ou 2px max
+ * 
+ * CONNEXION BACKEND :
+ * Les couleurs et tokens sont définis ici. Les composants utilisent
+ * exclusivement les classes Tailwind sémantiques (bg-card, text-foreground, etc.)
+ * Pour modifier le thème : ajuster les HSL ci-dessous.
+ * ============================================================================
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    /* === SURFACES (Carbon Gray scale) === */
+    --background: 0 0% 6%;           /* Gray 100 — fond principal */
+    --foreground: 0 0% 95%;          /* Gray 10 — texte principal */
+
+    --card: 0 0% 9%;                 /* Gray 90 — panneaux, cartes */
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 95%;
+
+    /* === PRIMAIRE (Blue 60) === */
+    --primary: 214 84% 56%;          /* #4589FF — action principale */
+    --primary-foreground: 0 0% 100%;
+
+    /* === SECONDAIRE === */
+    --secondary: 0 0% 12%;           /* Gray 80 */
+    --secondary-foreground: 0 0% 70%;
+
+    /* === MUTED — éléments atténués === */
+    --muted: 0 0% 11%;              /* Gray 85 */
+    --muted-foreground: 0 0% 48%;   /* Gray 50 */
+
+    /* === ACCENT — hover, focus === */
+    --accent: 0 0% 14%;             /* Gray 75 */
+    --accent-foreground: 0 0% 95%;
+
+    /* === DESTRUCTIF === */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* === STATUT OPÉRATIONNEL === */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 0%;
+    --critical: 0 72% 51%;
+
+    /* === BORDURES & INPUTS === */
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 214 84% 56%;
+
+    /* === RAYON DE BORDURE === */
+    --radius: 0.125rem;
+
+    /* === SIDEBAR === */
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 65%;
+    --sidebar-primary: 214 84% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 12%;
+    --sidebar-ring: 214 84% 56%;
+
+    --police: 214 84% 56%;
+    --pompier: 0 72% 51%;
+    --medical: 30 95% 55%;
+    --available: 142 71% 45%;
+
+    --kpi-bg: 0 0% 9%;
+    --kpi-border: 0 0% 16%;
+
+    --mapbox-style: dark;
+  }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+
+    --primary: 214 84% 46%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 93%;
+    --secondary-foreground: 0 0% 35%;
+
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 45%;
+    --warning-foreground: 0 0% 0%;
+    --critical: 0 72% 51%;
+
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 214 84% 46%;
+
+    --radius: 0.125rem;
+
+    --sidebar-background: 0 0% 96%;
+    --sidebar-foreground: 0 0% 35%;
+    --sidebar-primary: 214 84% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 92%;
+    --sidebar-accent-foreground: 0 0% 8%;
+    --sidebar-border: 0 0% 88%;
+    --sidebar-ring: 214 84% 46%;
+
+    --police: 214 84% 46%;
+    --pompier: 0 72% 51%;
+    --medical: 30 95% 50%;
+    --available: 142 71% 38%;
+
+    --kpi-bg: 0 0% 100%;
+    --kpi-border: 0 0% 88%;
+
+    --mapbox-style: light;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Monospace cohérent Carbon → IBM Plex Mono ou fallback system */
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, 'Cascadia Code', monospace;
+  }
+
+  /* Scrollbar Carbon-style — fin et discret */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer utilities {
+  .status-pulse {
+    animation: pulse-ring 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* Grille de dashboard Carbon-style : séparateurs 1px */
+  .grid-dashboard {
+    display: grid;
+    gap: 1px;
+    background: hsl(var(--border));
+  }
+
+  .grid-dashboard > * {
+    background: hsl(var(--card));
+  }
+}
+
+/* ── Mapbox Radar Styles ── */
+@keyframes sos-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.85; }
+}
+
+@keyframes ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+.dark .mapboxgl-popup-content {
+  background: hsl(0, 0%, 8%) !important;
+  border: 1px solid hsl(0, 0%, 15%) !important;
+  color: hsl(0, 0%, 95%) !important;
+}
+.light .mapboxgl-popup-content {
+  background: hsl(0, 0%, 100%) !important;
+  border: 1px solid hsl(0, 0%, 85%) !important;
+  color: hsl(0, 0%, 8%) !important;
+}
+.mapboxgl-popup-content {
+  border-radius: 2px !important;
+  padding: 8px 10px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .mapboxgl-popup-tip {
+  border-top-color: hsl(0, 0%, 8%) !important;
+}
+.light .mapboxgl-popup-tip {
+  border-top-color: hsl(0, 0%, 100%) !important;
+}
+
+.dark .mapboxgl-ctrl-group {
+  background: hsl(0, 0%, 8%) !important;
+  border: 1px solid hsl(0, 0%, 15%) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4) !important;
+}
+.light .mapboxgl-ctrl-group {
+  background: hsl(0, 0%, 100%) !important;
+  border: 1px solid hsl(0, 0%, 85%) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+}
+.mapboxgl-ctrl-group {
+  border-radius: 2px !important;
+}
+
+.mapboxgl-ctrl-group button {
+  border-color: hsl(var(--border)) !important;
+  width: 32px !important;
+  height: 32px !important;
+  transition: background 0.15s ease !important;
+}
+
+.mapboxgl-ctrl-group button:hover {
+  background: hsl(var(--accent)) !important;
+}
+
+.dark .mapboxgl-ctrl-group button span {
+  filter: invert(1);
+}
+
+.mapboxgl-ctrl-zoom-in .mapboxgl-ctrl-icon,
+.mapboxgl-ctrl-zoom-out .mapboxgl-ctrl-icon,
+.mapboxgl-ctrl-compass .mapboxgl-ctrl-icon {
+  opacity: 0.8 !important;
+}
+
+.mapboxgl-ctrl-scale {
+  background: transparent !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 9px !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+}
+
+/* Hide Mapbox branding completely */
+.mapboxgl-ctrl-logo,
+.mapboxgl-ctrl-attrib,
+.mapboxgl-ctrl-attrib-inner,
+.mapboxgl-compact-show {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ── Rich Radar Popup Styles ── */
+.radar-popup .mapboxgl-popup-content {
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 6px !important;
+  padding: 10px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4) !important;
+  font-family: 'IBM Plex Sans', sans-serif !important;
+}
+
+.radar-popup .mapboxgl-popup-tip {
+  border-top-color: hsl(var(--card)) !important;
+  border-bottom-color: hsl(var(--card)) !important;
+}
+
+.radar-popup .mapboxgl-popup-close-button {
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 14px !important;
+  right: 4px !important;
+  top: 4px !important;
+}
+
+.radar-popup .mapboxgl-popup-close-button:hover {
+  color: hsl(var(--foreground)) !important;
+  background: transparent !important;
+}
+
+@keyframes radar-pulse {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ── God's Eye Targeting Reticle ── */
+.gods-eye-marker {
+  pointer-events: none;
+}
+
+.gods-eye-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  animation: gods-eye-scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Concentric rings */
+.gods-eye-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid hsl(214, 84%, 56%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.gods-eye-ring-1 {
+  width: 100px;
+  height: 100px;
+  opacity: 0.3;
+  animation: gods-eye-ring-expand 2s ease-out 0.3s infinite;
+}
+
+.gods-eye-ring-2 {
+  width: 70px;
+  height: 70px;
+  opacity: 0.5;
+  animation: gods-eye-ring-expand 2s ease-out 0.6s infinite;
+}
+
+.gods-eye-ring-3 {
+  width: 40px;
+  height: 40px;
+  opacity: 0.7;
+  border-width: 2px;
+  animation: gods-eye-ring-expand 2s ease-out 0.9s infinite;
+}
+
+/* Crosshair */
+.gods-eye-crosshair {
+  position: absolute;
+  inset: 0;
+  animation: gods-eye-rotate-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.gods-eye-line {
+  position: absolute;
+  background: hsl(214, 84%, 56%);
+}
+
+.gods-eye-h {
+  width: 100%;
+  height: 1px;
+  top: 50%;
+  left: 0;
+  opacity: 0.6;
+}
+
+.gods-eye-v {
+  width: 1px;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  opacity: 0.6;
+}
+
+/* Core dot */
+.gods-eye-core {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: hsl(214, 84%, 56%);
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow:
+    0 0 12px 4px hsla(214, 84%, 56%, 0.6),
+    0 0 30px 8px hsla(214, 84%, 56%, 0.3);
+  animation: gods-eye-core-glow 1.5s ease-in-out infinite alternate;
+}
+
+/* Label */
+.gods-eye-label {
+  position: absolute;
+  top: calc(50% + 56px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+  animation: gods-eye-label-in 0.5s ease-out 0.8s both;
+}
+
+.gods-eye-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: hsl(214, 84%, 56%);
+  text-shadow: 0 0 8px hsla(214, 84%, 56%, 0.5);
+  background: hsla(0, 0%, 6%, 0.8);
+  padding: 2px 8px;
+  border: 1px solid hsla(214, 84%, 56%, 0.3);
+}
+
+.gods-eye-coords {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7px;
+  color: hsla(0, 0%, 95%, 0.7);
+  background: hsla(0, 0%, 6%, 0.7);
+  padding: 1px 6px;
+}
+
+/* Keyframes */
+@keyframes gods-eye-scale-in {
+  0% { transform: scale(0.3) rotate(-90deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes gods-eye-ring-expand {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+}
+
+@keyframes gods-eye-rotate-in {
+  0% { transform: rotate(-90deg); opacity: 0; }
+  100% { transform: rotate(0deg); opacity: 1; }
+}
+
+@keyframes gods-eye-core-glow {
+  0% { box-shadow: 0 0 12px 4px hsla(214, 84%, 56%, 0.6), 0 0 30px 8px hsla(214, 84%, 56%, 0.3); }
+  100% { box-shadow: 0 0 20px 8px hsla(214, 84%, 56%, 0.8), 0 0 50px 16px hsla(214, 84%, 56%, 0.4); }
+}
+
+@keyframes gods-eye-label-in {
+  0% { transform: translateX(-50%) translateY(8px); opacity: 0; }
+  100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+
+/* ── Dispatch Map Markers & Overlays ── */
+.dispatch-sos-marker {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dispatch-sos-core {
+  width: 20px;
+  height: 20px;
+  background: hsl(0, 72%, 51%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 0 12px 4px hsla(0, 72%, 51%, 0.5);
+  animation: dispatch-sos-glow 1.5s ease-in-out infinite alternate;
+}
+
+.dispatch-sos-core span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 6px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.dispatch-sos-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid hsla(0, 72%, 51%, 0.4);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.dispatch-sos-ring-1 {
+  width: 32px;
+  height: 32px;
+  animation: dispatch-ring-pulse 2s ease-out infinite;
+}
+
+.dispatch-sos-ring-2 {
+  width: 32px;
+  height: 32px;
+  animation: dispatch-ring-pulse 2s ease-out 0.8s infinite;
+}
+
+@keyframes dispatch-sos-glow {
+  0% { box-shadow: 0 0 12px 4px hsla(0, 72%, 51%, 0.5); }
+  100% { box-shadow: 0 0 20px 8px hsla(0, 72%, 51%, 0.8); }
+}
+
+@keyframes dispatch-ring-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}
+
+.dispatch-unit-marker {
+  pointer-events: none;
+}
+
+.dispatch-unit-dot {
+  width: 28px;
+  height: 28px;
+  background: hsl(214, 84%, 56%);
+  border: 2px solid hsl(0, 0%, 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px 3px hsla(214, 84%, 56%, 0.4);
+  animation: dispatch-unit-breathe 2s ease-in-out infinite alternate;
+}
+
+.dispatch-unit-dot span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.3px;
+}
+
+@keyframes dispatch-unit-breathe {
+  0% { box-shadow: 0 0 10px 3px hsla(214, 84%, 56%, 0.4); }
+  100% { box-shadow: 0 0 16px 6px hsla(214, 84%, 56%, 0.6); }
+}
+
+/* ── God's Eye Intel Card — CIA-style reveal ── */
+
+@keyframes intel-scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes intel-stagger-in {
+  0% { opacity: 0; transform: translateX(-8px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes intel-card-glow {
+  0% { box-shadow: 0 0 8px 1px hsla(214, 84%, 56%, 0.15), inset 0 0 8px 1px hsla(214, 84%, 56%, 0.05); }
+  100% { box-shadow: 0 0 16px 3px hsla(214, 84%, 56%, 0.3), inset 0 0 12px 2px hsla(214, 84%, 56%, 0.08); }
+}
+
+@keyframes intel-card-enter {
+  0% { opacity: 0; transform: translateY(12px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes intel-card-exit {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-8px) scale(0.97); }
+}
+
+@keyframes intel-glitch {
+  0% { clip-path: inset(0 0 0 0); }
+  10% { clip-path: inset(20% 0 30% 0); }
+  20% { clip-path: inset(50% 0 10% 0); }
+  30% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes intel-corner-flash {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+.intel-card-enter {
+  animation: intel-card-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.intel-card-exit {
+  animation: intel-card-exit 0.4s ease-in forwards;
+}
+
+.intel-scan-line::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    hsla(214, 84%, 56%, 0.08) 45%,
+    hsla(214, 84%, 56%, 0.15) 50%,
+    hsla(214, 84%, 56%, 0.08) 55%,
+    transparent 100%
+  );
+  animation: intel-scan-line 1.2s ease-in-out forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.intel-stagger-row {
+  opacity: 0;
+  animation: intel-stagger-in 0.35s ease-out forwards;
+}
+
+.intel-avatar-glitch {
+  animation: intel-glitch 0.4s steps(4) 0.3s both;
+}
+
+/* Corner brackets HUD */
+.intel-corner-brackets {
+  position: relative;
+}
+
+.intel-corner-brackets::before,
+.intel-corner-brackets::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: hsl(214, 84%, 56%);
+  opacity: 0;
+  animation: intel-corner-flash 0.6s ease-out 0.4s forwards;
+}
+
+.intel-corner-brackets::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.intel-corner-brackets::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.dispatch-route-overlay {
+  background: hsla(var(--card), 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid hsl(var(--border));
+  padding: 8px 12px;
+  border-radius: 2px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Intel Card v2 — Enhanced cinematic animations ── */
+
+@keyframes intel-scramble {
+  0%, 100% { text-shadow: none; opacity: 1; }
+  10% { text-shadow: 2px 0 hsl(0, 72%, 51%), -2px 0 hsl(214, 84%, 56%); opacity: 0.9; }
+  20% { text-shadow: -1px 0 hsl(142, 71%, 45%), 1px 0 hsl(38, 92%, 50%); opacity: 1; }
+  30% { text-shadow: 1px 0 hsl(0, 72%, 51%), -1px 0 hsl(214, 84%, 56%); opacity: 0.8; }
+  50% { text-shadow: none; opacity: 1; }
+}
+
+@keyframes intel-reveal-circle {
+  0% { clip-path: circle(0% at 50% 50%); }
+  100% { clip-path: circle(100% at 50% 50%); }
+}
+
+@keyframes intel-rgb-glitch {
+  0% { transform: translateX(0); filter: hue-rotate(0deg); }
+  10% { transform: translateX(-3px); filter: hue-rotate(90deg); }
+  20% { transform: translateX(3px); filter: hue-rotate(-90deg); }
+  30% { transform: translateX(-1px); filter: hue-rotate(45deg); }
+  40% { transform: translateX(0); filter: hue-rotate(0deg); }
+  100% { transform: translateX(0); filter: hue-rotate(0deg); }
+}
+
+@keyframes intel-timer-drain {
+  0% { width: 100%; }
+  100% { width: 0%; }
+}
+
+@keyframes intel-scan-double {
+  0% { transform: translateY(-100%); }
+  45% { transform: translateY(200%); }
+  55% { transform: translateY(200%); }
+  100% { transform: translateY(-100%); }
+}
+
+@keyframes intel-header-flash {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+.intel-scan-line-v2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    hsla(214, 84%, 56%, 0.06) 40%,
+    hsla(214, 84%, 56%, 0.18) 49%,
+    hsla(214, 84%, 56%, 0.25) 50%,
+    hsla(214, 84%, 56%, 0.18) 51%,
+    hsla(214, 84%, 56%, 0.06) 60%,
+    transparent 100%
+  );
+  animation: intel-scan-double 2.4s ease-in-out forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.intel-avatar-reveal {
+  animation: intel-reveal-circle 0.6s ease-out 0.3s both;
+}
+
+.intel-avatar-rgb-glitch {
+  animation: intel-rgb-glitch 0.5s steps(6) 0.2s both;
+}
+
+.intel-header-band {
+  animation: intel-header-flash 0.6s ease-out forwards;
+}
+
+.intel-scramble-text {
+  animation: intel-scramble 0.6s steps(4) forwards;
+}
+
+.intel-timer-bar {
+  animation: intel-timer-drain 12s linear forwards;
+}
+
+/* ── Avenue line glow effect ── */
+
+@keyframes avenue-line-draw {
+  0% { line-dasharray: 0, 9999; }
+  100% { line-dasharray: 9999, 0; }
+}
+
+.avenue-label-marker {
+  pointer-events: none;
+}
+
+.avenue-label-content {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: hsl(214, 84%, 56%);
+  text-shadow: 0 0 12px hsla(214, 84%, 56%, 0.6);
+  background: hsla(0, 0%, 6%, 0.85);
+  padding: 3px 10px;
+  border: 1px solid hsla(214, 84%, 56%, 0.4);
+  white-space: nowrap;
+  animation: gods-eye-label-in 0.5s ease-out both;
+}
+
+/* ── Building highlight marker ── */
+
+@keyframes building-highlight-pulse {
+  0%, 100% { 
+    border-color: hsla(214, 84%, 56%, 0.7);
+    box-shadow: 0 0 12px 2px hsla(214, 84%, 56%, 0.3);
+  }
+  50% { 
+    border-color: hsla(214, 84%, 56%, 1);
+    box-shadow: 0 0 20px 6px hsla(214, 84%, 56%, 0.5);
+  }
+}
+
+@keyframes building-highlight-pulse-dark {
+  0%, 100% { 
+    border-color: rgba(250, 199, 72, 0.7);
+    box-shadow: 0 0 14px 3px rgba(250, 199, 72, 0.3);
+  }
+  50% { 
+    border-color: #FAC748;
+    box-shadow: 0 0 24px 8px rgba(250, 199, 72, 0.5);
+  }
+}
+
+.building-highlight-marker {
+  pointer-events: none;
+  width: 60px;
+  height: 60px;
+  border: 2px solid hsla(214, 84%, 56%, 0.7);
+  background: hsla(214, 84%, 56%, 0.08);
+  animation: building-highlight-pulse 1.5s ease-in-out infinite, gods-eye-scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dark .building-highlight-marker {
+  border-color: rgba(250, 199, 72, 0.7);
+  background: rgba(250, 199, 72, 0.08);
+  animation: building-highlight-pulse-dark 1.5s ease-in-out infinite, gods-eye-scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Dark mode God's Eye overrides — gold (#FAC748) ── */
+.dark .gods-eye-ring {
+  border-color: #FAC748;
+}
+
+.dark .gods-eye-line {
+  background: #FAC748;
+}
+
+.dark .gods-eye-core {
+  background: #FAC748;
+  box-shadow:
+    0 0 12px 4px rgba(250, 199, 72, 0.6),
+    0 0 30px 8px rgba(250, 199, 72, 0.3);
+}
+
+@keyframes gods-eye-core-glow-dark {
+  0% { box-shadow: 0 0 12px 4px rgba(250, 199, 72, 0.6), 0 0 30px 8px rgba(250, 199, 72, 0.3); }
+  100% { box-shadow: 0 0 20px 8px rgba(250, 199, 72, 0.8), 0 0 50px 16px rgba(250, 199, 72, 0.4); }
+}
+
+.dark .gods-eye-core {
+  animation: gods-eye-core-glow-dark 1.5s ease-in-out infinite alternate;
+}
+
+.dark .gods-eye-title {
+  color: #FAC748;
+  text-shadow: 0 0 8px rgba(250, 199, 72, 0.5);
+  border-color: rgba(250, 199, 72, 0.3);
+}
+
+.dark .gods-eye-coords {
+  color: rgba(250, 199, 72, 0.7);
+}
+
+/* ── Dark mode avenue label ── */
+.dark .avenue-label-content {
+  color: #FAC748;
+  border-color: rgba(250, 199, 72, 0.4);
+  text-shadow: 0 0 12px rgba(250, 199, 72, 0.6);
+}
+
+/* ── Avenue line fill pulse ── */
+@keyframes avenue-fill-pulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+@keyframes avenue-fill-march {
+  0% { line-dashoffset: 0; }
+  100% { line-dashoffset: -40; }
+}
+
+/* ── Proximity Terminal slide-up ── */
+@keyframes terminal-slide-up {
+  0% { transform: translateY(100%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
